@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<% if (typeof msg !== 'undefined' && msg) { %>
+  <div class="alert alert-<%= msgType === 'error' ? 'error' : 'success' %>"><%= msg %></div>
+<% } %>
+
+<section class="card">
+  <h2>Nuevo Tipo de Vehiculo</h2>
+  <form action="/tipos-vehiculo" method="POST" class="inline-form">
+    <input type="text" name="name" placeholder="Nombre (ej. VIP)" required maxlength="50">
+    <input type="number" name="rate_per_minute" placeholder="Tarifa por minuto" step="0.01" min="0" required>
+    <button type="submit">Agregar</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Tipos de Vehiculo</h2>
+  <table>
+    <thead>
+      <tr><th>Nombre</th><th>Tarifa / minuto</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% vehicleTypes.forEach(vt => { %>
+        <tr>
+          <td><%= vt.name %></td>
+          <td>$<%= parseFloat(vt.rate_per_minute).toFixed(2) %></td>
+          <td class="actions">
+            <a href="/tipos-vehiculo/<%= vt.id %>/editar" class="btn-secondary">Editar</a>
+            <form action="/tipos-vehiculo/<%= vt.id %>/eliminar" method="POST" onsubmit="return confirm('Eliminar tipo <%= vt.name %>?');">
+              <button type="submit" class="btn-danger">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

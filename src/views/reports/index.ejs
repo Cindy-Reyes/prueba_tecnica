@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h2>Reportes</h2>
+  <form action="/reportes" method="GET" class="inline-form">
+    <label>Fecha
+      <input type="date" name="date" value="<%= filters.date %>" required>
+    </label>
+    <label>Desde
+      <input type="time" name="from" value="<%= filters.from %>" required>
+    </label>
+    <label>Hasta
+      <input type="time" name="to" value="<%= filters.to %>" required>
+    </label>
+    <button type="submit">Filtrar</button>
+  </form>
+  <div class="export-links">
+    <a href="/reportes/excel?date=<%= filters.date %>&from=<%= filters.from %>&to=<%= filters.to %>" class="btn-secondary">Descargar Excel</a>
+    <a href="/reportes/pdf?date=<%= filters.date %>&from=<%= filters.from %>&to=<%= filters.to %>" class="btn-secondary">Descargar PDF</a>
+  </div>
+</section>
+
+<section class="card">
+  <p class="subtitle">Fecha: <%= filters.date %> (d/m/y) - Desde: <%= filters.from %> // Hasta: <%= filters.to %></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Num. Placa</th>
+        <th>Tiempo Estacionado</th>
+        <th>Tipo</th>
+        <th>Cantidad a Pagar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (rows.length === 0) { %>
+        <tr><td colspan="4" class="empty">No hay registros para el rango seleccionado.</td></tr>
+      <% } %>
+      <% rows.forEach(r => { %>
+        <tr>
+          <td><%= r.plate %></td>
+          <td><%= r.duration %></td>
+          <td><%= r.type %></td>
+          <td><%= r.amount === null ? 'En curso' : '$' + r.amount.toFixed(2) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

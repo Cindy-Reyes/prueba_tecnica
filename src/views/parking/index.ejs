@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+
+<% if (typeof msg !== 'undefined' && msg) { %>
+  <div class="alert alert-<%= msgType === 'error' ? 'error' : 'success' %>"><%= msg %></div>
+<% } %>
+
+<section class="card">
+  <h2>Registrar Entrada</h2>
+  <form action="/entradas" method="POST" class="inline-form">
+    <input type="text" name="plate" placeholder="Placa" required maxlength="20">
+    <select name="vehicle_type_id" required>
+      <% vehicleTypes.forEach(vt => { %>
+        <option value="<%= vt.id %>"><%= vt.name %> ($<%= parseFloat(vt.rate_per_minute).toFixed(2) %>/min)</option>
+      <% }) %>
+    </select>
+    <button type="submit">Registrar Entrada</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Vehiculos Estacionados (<%= active.length %>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Placa</th>
+        <th>Tipo</th>
+        <th>Hora de Entrada</th>
+        <th>Tiempo Transcurrido</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (active.length === 0) { %>
+        <tr><td colspan="5" class="empty">No hay vehiculos estacionados actualmente.</td></tr>
+      <% } %>
+      <% active.forEach(r => { %>
+        <tr>
+          <td><%= r.plate %></td>
+          <td><%= r.vehicle_type_name %></td>
+          <td><%= new Date(r.entry_time).toLocaleString('es-MX') %></td>
+          <td><%= r.duration %></td>
+          <td>
+            <form action="/salidas/<%= r.id %>" method="POST" onsubmit="return confirm('Registrar salida de <%= r.plate %>?');">
+              <button type="submit" class="btn-secondary">Registrar Salida</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>
